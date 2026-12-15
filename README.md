@@ -578,28 +578,30 @@ See the [LICENSE](LICENSE) file for details.
 
 If you use META-IR in your research, please cite our paper:
 
-**arXiv Preprint:**
+**IEEE ICME 2026 (Official Publication):**
 
 ```bibtex
-@misc{miraj2026metair,
-  title = {{META-IR}: Meta-Introspective Reasoning for Adaptive Safety Alignment in {LLM}},
-  author = {
-    Miraj, Mahabubur Rahman and
-    Huang, Hongyu and
-    Mu, Nankun and
-    Chen, Chao and
-    Yi, Shanqin
-  },
-  year = {2026},
-  eprint = {2611.10089},
-  archivePrefix = {arXiv},
-  primaryClass = {cs.AI},
-  url = {https://arxiv.org/abs/2611.10089}
+@inproceedings{miraj2026metair,
+  author    = {Miraj, Mahabubur Rahman and
+               Huang, Hongyu and
+               Mu, Nankun and
+               Chen, Chao and
+               Yi, Shanqin},
+  title     = {{META-IR}: Meta-Introspective Reasoning for
+               Adaptive Safety Alignment in {LLM}},
+  booktitle = {2026 IEEE International Conference on
+               Multimedia and Expo (ICME)},
+  year      = {2026},
+  pages     = {1--6},
+  doi       = {10.1109/ICME66108.2026.11791657}
 }
 ```
 
-**arXiv:** https://arxiv.org/abs/2611.10089
+**IEEE Xplore:** https://ieeexplore.ieee.org/document/11791657
 
+**DOI:** https://doi.org/10.1109/ICME66108.2026.11791657
+
+**arXiv Preprint:** https://arxiv.org/abs/2611.10089
 
 
 ## 18. Acknowledgements

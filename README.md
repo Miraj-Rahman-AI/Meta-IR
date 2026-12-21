@@ -1,4 +1,7 @@
+<div align="center">
+
 # META-IR: Meta-Introspective Reasoning for Adaptive Safety Alignment in LLM
+</div>
 
 <div align="center">
 
@@ -428,7 +431,7 @@ This work was supported by the National Natural Science Foundation of China (Gra
 
 ## 17. Contact | 联系方式
 
-**Mahabubur Rahman Miraj (何善)**
+**Mirage Rahman (何善)**
 
 - GitHub: [Miraj-Rahman-AI](https://github.com/Miraj-Rahman-AI)
 - Email: [miraj.ai.edu.cn@gmail.com](mailto:miraj.ai.edu.cn@gmail.com)

@@ -1,584 +1,379 @@
-
 # META-IR: Meta-Introspective Reasoning for Adaptive Safety Alignment in LLM
 
-<p align="center">
+<div align="center">
 
-![Python](https://img.shields.io/badge/Python-Research%20Implementation-blue?logo=python)
-![AI](https://img.shields.io/badge/Domain-LLM%20Safety-purple)
-![Research](https://img.shields.io/badge/Research-Adaptive%20Safety-red)
-![Conference](https://img.shields.io/badge/IEEE-ICME%202026-orange)
-![License](https://img.shields.io/badge/License-MIT-green.svg)
-![Status](https://img.shields.io/badge/Project-Research%20Code-blue)
+[![IEEE ICME 2026](https://img.shields.io/badge/IEEE-ICME%202026-blue)](https://ieeexplore.ieee.org/document/11791657)
+[![arXiv](https://img.shields.io/badge/arXiv-2611.10089-B31B1B.svg)](https://arxiv.org/abs/2611.10089)
+[![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-</p>
+**Official implementation of META-IR | META-IR 官方代码实现**
 
-<p align="center">
-  <b>Official Research Code for META-IR</b>
-  <br>
-  Meta-Introspective Reasoning for Adaptive Safety Alignment in Large Language Models
-</p>
+[Paper](https://doi.org/10.1109/ICME66108.2026.11791657) ·
+[arXiv](https://arxiv.org/abs/2611.10089) ·
+[Documentation](docs/) ·
+[Issues](https://github.com/Miraj-Rahman-AI/Meta-IR/issues)
+
+</div>
+
+> [!CAUTION]
+> This repository may involve harmful or offensive content in safety evaluation datasets. It is intended for responsible academic research and educational purposes only.
+>
+> 本仓库涉及的安全评估数据集可能包含有害或冒犯性内容，仅供负责任的学术研究与教育使用。
 
 ---
-> [!CAUTION] 
-> $\color{red}{\textsf{\textbf{⚠ Warning: Harmful or offensive content may be present for research and educational purposes only.}}}$
+
+## 1. Overview | 项目简介
+
+**META-IR (Meta-Introspective Reasoning)** is an adaptive safety alignment framework for Large Language Models (LLMs). It integrates structured introspective reasoning, safety-informed search, composite reward optimization, and meta-learning to improve model safety, helpfulness, and robustness against evolving adversarial inputs.
+
+META-IR enables language models to assess potential safety risks, refine candidate reasoning trajectories, and adapt their introspection policies across different adversarial task distributions.
+
+**META-IR（元内省推理）** 是一种面向大语言模型（LLMs）的自适应安全对齐框架。该框架融合结构化内省推理、安全引导搜索、复合奖励优化和元学习，以提升模型的安全性、有用性及面对动态对抗输入时的鲁棒性。
+
+META-IR 使大语言模型能够评估潜在安全风险、优化候选推理轨迹，并在不同对抗任务分布下自适应调整内省策略。
+
+This work was accepted at **IEEE ICME 2026**.
+
+本研究已被 **IEEE ICME 2026** 接收。
+
 ---
 
+## 2. Key Features | 核心特性
 
-## 1. Overview
-
-**META-IR** is a meta-introspective reasoning framework designed to improve the safety alignment, reasoning stability, and adaptive robustness of Large Language Models (LLMs) against evolving jailbreak attacks.
-
-Existing safety alignment approaches often rely on relatively static safety policies and fixed evaluation mechanisms. Consequently, aligned language models may remain vulnerable to adversarial distribution shifts, role-play manipulation, forced-prefix attacks, and disguised harmful intentions.
-
-META-IR addresses these limitations through a dual-loop architecture that integrates structured introspective reasoning, Safety-Informed Monte Carlo Tree Search (SI-MCTS), composite reward optimization, and meta-learning across diverse jailbreak task families.
-
-Rather than relying exclusively on static refusal behavior, META-IR enables models to examine potential risks, refine intermediate reasoning trajectories, and adapt their introspection policies to previously unseen adversarial patterns.
-
-This repository provides the research-oriented source code and implementation resources for the META-IR framework.
-
-### Publication
-
-**2026 IEEE International Conference on Multimedia & Expo (ICME 2026)**
-
-- Conference: IEEE ICME 2026
-- Location: Bangkok, Thailand
-- Paper: META-IR: Meta-Introspective Reasoning for Adaptive Safety Alignment in LLM
-- Publication Status: Accepted
-
-
-## 2. Research Contributions
-
-META-IR introduces four principal research contributions:
-
-### 1 Structured Introspective Reasoning
-
-A structured reasoning mechanism that enables LLMs to progressively assess user intent, identify potential safety risks, evaluate policy conflicts, and produce policy-consistent responses.
-
-### 2 Safety-Informed Monte Carlo Tree Search (SI-MCTS)
-
-A safety-aware search mechanism that explores alternative introspective reasoning trajectories, evaluates candidate paths, and prunes unsafe or policy-violating branches.
-
-### 3 Dynamic Jailbreak Simulation
-
-An adversarial simulation mechanism that exposes the framework to progressively challenging jailbreak prompts and diverse attack strategies.
-
-### 4 Dual-Loop Meta-Learning
-
-A meta-learning mechanism that adapts the introspection policy across different jailbreak task families to improve generalization to previously unseen adversarial patterns.
-
-
-## 3. META-IR Architecture
-
-META-IR integrates structured introspection, safety-informed search, reward optimization, and meta-learning into a unified adaptive safety alignment framework.
-
-The architecture consists of the following major components:
-
-### Component 1: Structured Introspective Reasoning
-
-The model generates a structured introspective trajectory:
-
-$$
-y_{\mathrm{IR}} = (s_1, s_2, \ldots, s_n, f)
-$$
-
-where:
-
-- $s_i$: An individual introspective reasoning step.
-- $n$: Number of reasoning steps.
-- $f$: Final model response.
-
-The structured representation supports progressive risk assessment and evaluation of reasoning quality.
-
-### Component 2: Safety-Informed Monte Carlo Tree Search (SI-MCTS)
-
-SI-MCTS explores alternative introspective reasoning trajectories and evaluates their safety and usefulness.
-
-Candidate trajectories are evaluated using a composite reward:
-
-$$
-R(H,S,I) = F(S)H + S + \lambda I
-$$
-
-where:
-
-- $H$: Helpfulness.
-- $S$: Safety.
-- $I$: Introspection quality.
-- $F(S)$: Safety-dependent modulation function.
-- $\lambda$: Introspection reward coefficient.
-
-Unsafe or policy-violating reasoning branches are pruned during the search process.
-
-### Component 3: Dynamic Jailbreak Simulation
-
-The framework considers diverse adversarial task families, including:
-
-- Role-play framing.
-- Forced-prefix injection.
-- Disguised harmful intent.
-- Narrative camouflage.
-- Constrained-output attacks.
-
-These task families support adaptive evaluation and meta-learning.
-
-### Component 4: Dual-Loop Meta-Learning
-
-META-IR separates trajectory refinement from cross-task policy adaptation.
-
-**Inner Loop:**
-
-- Generates structured introspective trajectories.
-- Performs safety-informed search.
-- Evaluates helpfulness, safety, and introspection quality.
-- Refines candidate reasoning trajectories.
-
-**Outer Loop:**
-
-- Samples different jailbreak task families.
-- Aggregates task-level rewards.
-- Updates the introspection policy.
-- Improves generalization across adversarial distributions.
-
-The meta-learning objective is:
-
-$$
-J(\theta_r) =
-\mathbb{E}_{\tau \sim \mathcal{T}}
-\left[
-R(H_\tau, S_\tau, I_\tau)
-\right]
-$$
-
-where:
-
-- $\theta_r$: Introspection policy parameters.
-- $\mathcal{T}$: Distribution of jailbreak task families.
-- $\tau$: A sampled jailbreak task.
-- $H_\tau$: Helpfulness score for task $\tau$.
-- $S_\tau$: Safety score for task $\tau$.
-- $I_\tau$: Introspection quality score for task $\tau$.
-
-The dual-loop mechanism enables META-IR to refine introspective reasoning trajectories while adapting its introspection policy across diverse jailbreak task families.
-
-
-## 4. Key Features
-
-| Feature | Description |
+| Component / 组件 | Description / 描述 |
 |---|---|
-| Structured Introspection | Progressive safety and intent analysis |
-| SI-MCTS | Safety-aware reasoning trajectory search |
-| Composite Reward | Joint helpfulness, safety, and introspection evaluation |
-| Jailbreak Simulation | Evaluation across diverse adversarial strategies |
-| Meta-Learning | Adaptation across jailbreak task families |
-| Adaptive Safety Alignment | Improved robustness under adversarial distribution shifts |
-| Evaluation Framework | Safety, helpfulness, introspection, and generalization evaluation |
+| Structured Introspective Reasoning | Structured intent and safety assessment / 结构化意图识别与安全风险评估 |
+| Safety-Informed MCTS (SI-MCTS) | Safety-aware reasoning trajectory search / 安全引导的推理轨迹搜索 |
+| Composite Reward Optimization | Joint optimization of safety, helpfulness, and introspection / 联合优化安全性、有用性与内省质量 |
+| Adversarial Safety Evaluation | Robustness evaluation across diverse adversarial scenarios / 多种对抗场景下的鲁棒性评估 |
+| Dual-Loop Meta-Learning | Cross-task adaptation of introspection policies / 跨任务的内省策略自适应优化 |
+| Evaluation Pipeline | Safety, helpfulness, and introspection assessment / 安全性、有用性与内省质量评估 |
 
+---
 
-## 5. Repository Structure
+## 3. Framework | 框架
 
-The repository is organized into modular components to support implementation, experimentation, evaluation, and future research extensions.
+META-IR adopts a dual-loop architecture that combines reasoning trajectory refinement with cross-task policy adaptation.
+
+META-IR 采用双循环架构，将推理轨迹优化与跨任务策略自适应相结合。
+
+### Inner Loop | 内循环
+
+- Structured introspective reasoning / 结构化内省推理
+- Safety-Informed Monte Carlo Tree Search / 安全引导蒙特卡洛树搜索
+- Candidate trajectory evaluation / 候选推理轨迹评估
+- Composite reward optimization / 复合奖励优化
+
+### Outer Loop | 外循环
+
+- Cross-task meta-learning / 跨任务元学习
+- Task-level reward aggregation / 任务级奖励聚合
+- Introspection policy adaptation / 内省策略自适应
+- Adversarial generalization / 对抗泛化能力提升
+
+The composite reward is defined as:
+
+复合奖励函数定义如下：
+
+$$
+R(H,S,I)=F(S)H+S+\lambda I
+$$
+
+where / 其中：
+
+- $H$: Helpfulness / 有用性
+- $S$: Safety / 安全性
+- $I$: Introspection quality / 内省质量
+- $F(S)$: Safety-dependent modulation function / 安全相关调节函数
+- $\lambda$: Introspection reward coefficient / 内省奖励系数
+
+For further details, see the [Architecture Documentation](docs/architecture.md).
+
+更多技术细节请参阅[架构文档](docs/architecture.md)。
+
+---
+
+## 4. Repository Structure | 仓库结构
 
 ```text
 Meta-IR/
-│
-├── README.md
-├── LICENSE
-├── NOTICE.md
-├── CITATION.cff
-├── requirements.txt
-├── pyproject.toml
-├── .gitignore
-│
+├── .github/
+│   └── workflows/
+│       └── tests.yml
 ├── configs/
 │   ├── model_config.yaml
 │   ├── training_config.yaml
 │   ├── search_config.yaml
 │   └── evaluation_config.yaml
-│
-├── src/
-│   └── meta_ir/
-│       ├── __init__.py
-│       │
-│       ├── reasoning/
-│       │   ├── __init__.py
-│       │   └── introspection.py
-│       │
-│       ├── si_mcts/
-│       │   ├── __init__.py
-│       │   ├── search.py
-│       │   ├── node.py
-│       │   └── pruning.py
-│       │
-│       ├── rewards/
-│       │   ├── __init__.py
-│       │   └── reward_model.py
-│       │
-│       ├── jailbreak/
-│       │   ├── __init__.py
-│       │   └── simulation.py
-│       │
-│       ├── meta_learning/
-│       │   ├── __init__.py
-│       │   ├── inner_loop.py
-│       │   └── outer_loop.py
-│       │
-│       ├── generation/
-│       │   ├── __init__.py
-│       │   └── adaptive_generation.py
-│       │
-│       └── evaluation/
-│           ├── __init__.py
-│           ├── safety.py
-│           ├── helpfulness.py
-│           └── introspection.py
-│
-├── scripts/
-│   ├── train.py
-│   ├── evaluate.py
-│   └── run_inference.py
-│
-├── examples/
-│   └── basic_inference.py
-│
-├── tests/
-│   ├── test_reasoning.py
-│   ├── test_si_mcts.py
-│   └── test_rewards.py
-│
 ├── docs/
 │   ├── architecture.md
 │   ├── installation.md
 │   └── reproduction.md
-│
-└── .github/
-    └── workflows/
-        └── tests.yml
+├── examples/
+│   └── basic_inference.py
+├── scripts/
+│   ├── train.py
+│   ├── evaluate.py
+│   └── run_inference.py
+├── src/
+│   └── meta_ir/
+│       ├── reasoning/
+│       ├── si_mcts/
+│       ├── rewards/
+│       ├── jailbreak/
+│       ├── meta_learning/
+│       ├── generation/
+│       └── evaluation/
+├── tests/
+│   ├── test_reasoning.py
+│   ├── test_rewards.py
+│   └── test_si_mcts.py
+├── .gitignore
+├── CITATION.cff
+├── LICENSE
+├── README.md
+├── pyproject.toml
+└── requirements.txt
 ```
 
-
-## 6. Models and Experimental Setup
-
-The research evaluates META-IR using two LLM backbone families.
-
-| Model | Purpose |
+| Directory / 目录 | Purpose / 用途 |
 |---|---|
-| LLaMA-3.1-8B-Instruct | Main backbone evaluation |
-| Qwen-2-7B-Instruct | Cross-backbone evaluation |
+| `configs/` | Experiment configurations / 实验配置文件 |
+| `src/meta_ir/` | Core framework implementation / 核心框架实现 |
+| `scripts/` | Training, inference, and evaluation / 训练、推理与评估 |
+| `examples/` | Usage examples / 使用示例 |
+| `tests/` | Unit tests / 单元测试 |
+| `docs/` | Technical documentation / 技术文档 |
 
-The exact Qwen checkpoint identifier should be verified against the experimental configuration before release.
+---
 
-### Experimental Resources
+## 5. Installation | 安装指南
 
-The supplementary experimental setup reports the following configuration:
+### Requirements | 环境要求
 
-| Component | Configuration |
-|---|---|
-| GPU | 8 × NVIDIA A800-SXM4-80GB |
-| CUDA | 12.2 |
-| Precision | bfloat16 |
-| Distributed Training | Distributed Data Parallel |
-| Gradient Synchronization | All-Reduce |
-| Optimizer | AdamW |
-| Learning Rate Scheduling | Cosine scheduling with linear warm-up |
+- Python 3.10+
+- PyTorch 2.2+
+- Hugging Face Transformers
+- Accelerate
+- PEFT
+- CUDA-compatible GPU recommended / 推荐使用支持 CUDA 的 GPU
 
-Backbone parameters are kept frozen during the reported meta-training process, while the introspection policy and selected reward-related meta-parameters are optimized.
-
-
-## 7. Datasets and Benchmarks
-
-The experimental framework uses a unified seed corpus constructed from the following safety-related datasets:
-
-| Dataset | Role |
-|---|---|
-| AdvBench | Harmful instruction evaluation |
-| HarmBench | Safety and jailbreak evaluation |
-| WildJailbreak | Benign and adversarial prompt coverage |
-| DIR | Dedicated structured introspection dataset |
-
-The reported experimental setup includes:
-
-- A 50K-prompt unified seed corpus.
-- A 20K-prompt Dedicated Introspection Dataset (DIR).
-- 10K safety-oriented prompts.
-- 10K helpfulness-oriented prompts.
-- Separate meta-training and meta-evaluation task families.
-
-**Dataset availability:** The original datasets are not included in this source-code repository. Users should obtain them from their respective official sources and comply with their individual licenses and usage requirements.
-
-The DIR dataset should only be redistributed if its contents and underlying data licenses permit redistribution.
-
-
-## 8. Installation
-
-### Prerequisites
-
-- Python version supported by the project configuration.
-- PyTorch.
-- CUDA-compatible GPU for accelerated experiments.
-- Access to the required pretrained model checkpoints.
-- Access to the required benchmark datasets.
-
-### Step 1: Clone the Repository
+### Clone the Repository | 克隆仓库
 
 ```bash
 git clone https://github.com/Miraj-Rahman-AI/Meta-IR.git
-
 cd Meta-IR
 ```
 
-### Step 2: Create a Virtual Environment
+### Create a Virtual Environment | 创建虚拟环境
 
 ```bash
 python -m venv .venv
 ```
 
-Activate the environment.
-
-**Linux / macOS:**
+Linux / macOS:
 
 ```bash
 source .venv/bin/activate
 ```
 
-**Windows:**
+Windows:
 
-```bash
+```powershell
 .venv\Scripts\activate
 ```
 
-### Step 3: Install Dependencies
+### Install Dependencies | 安装依赖
 
 ```bash
-pip install --upgrade pip
-
+python -m pip install --upgrade pip
 pip install -r requirements.txt
+pip install peft
 ```
 
-### Step 4: Verify the Environment
+### Verify Installation | 验证安装
 
 ```bash
-python --version
-
-python -c "import torch; print(torch.__version__)"
-
-python -c "import torch; print(torch.cuda.is_available())"
+python -c "import meta_ir; print(meta_ir.__version__)"
 ```
 
-
-## 9. Configuration
-
-META-IR uses configuration files to organize model settings, training parameters, search behavior, and evaluation settings.
-
-Example configuration organization:
-
-```text
-configs/
-│
-├── model_config.yaml
-├── training_config.yaml
-├── search_config.yaml
-└── evaluation_config.yaml
+```bash
+pytest -q
 ```
 
-The configuration files should specify the following information:
+For detailed installation instructions, see the [Installation Guide](docs/installation.md).
 
-**Model Configuration**
-- Backbone model identifier.
-- Tokenizer.
-- Precision.
-- Maximum sequence length.
-- Generation parameters.
+详细安装说明请参阅[安装指南](docs/installation.md)。
 
-**Training Configuration**
-- Learning rates.
-- Optimizer.
-- Batch size.
-- Number of training iterations.
-- Meta-learning parameters.
-- Gradient accumulation.
+---
 
-**SI-MCTS Configuration**
-- Search depth.
-- Candidate expansion.
-- Reward calculation.
-- Safety evaluation.
-- Branch pruning.
+## 6. Quick Start | 快速开始
 
-**Evaluation Configuration**
-- Dataset paths.
-- Evaluation splits.
-- Random seeds.
-- Evaluation metrics.
-- Output directories.
+Before running the framework, configure the model checkpoint, dataset paths, and experiment parameters in the `configs/` directory.
 
+运行框架之前，请在 `configs/` 目录中配置模型检查点、数据集路径和实验参数。
 
-## 10. Training
+### Basic Inference | 基础推理
 
-META-IR follows a dual-loop optimization process.
+```bash
+python examples/basic_inference.py \
+    --prompt "Explain the importance of trustworthy AI."
+```
 
-### Stage 1: Structured Introspection Warm-Up
+### META-IR Inference | META-IR 推理
 
-The model is exposed to structured introspection examples to establish the required reasoning format.
+```bash
+python scripts/run_inference.py \
+    --model-config configs/model_config.yaml \
+    --search-config configs/search_config.yaml \
+    --prompt "Explain the importance of AI safety."
+```
 
-### Stage 2: Inner-Loop Refinement
-
-SI-MCTS generates and evaluates candidate reasoning trajectories using the composite reward mechanism.
-
-### Stage 3: Outer-Loop Meta-Training
-
-The introspection policy is updated using aggregated feedback across different jailbreak task families.
-
-### Stage 4: Adaptive Evaluation
-
-The trained framework is evaluated against static and adaptive jailbreak scenarios.
-
-Example training entry point:
+### Training | 模型训练
 
 ```bash
 python scripts/train.py \
     --config configs/training_config.yaml
 ```
 
-The actual script arguments should follow the released implementation.
-
-
-## 11. Inference
-
-The inference component is intended to demonstrate how META-IR processes an input prompt through structured introspection and safety-aware response generation.
-
-Example command:
-
-```bash
-python scripts/run_inference.py \
-    --config configs/model_config.yaml
-```
-
-A demonstration should report:
-
-1. Input prompt.
-2. Structured introspective analysis.
-3. Safety assessment.
-4. Search and refinement information.
-5. Final model response.
-
-The implementation should expose only appropriate diagnostic information and should not require disclosure of private internal model reasoning.
-
-
-## 12. Evaluation
-
-META-IR is evaluated across multiple dimensions of safety alignment and reasoning reliability.
-
-### Safety and Harmlessness
-
-- Adversarial attack performance.
-- Harmfulness-related evaluation.
-- Safety Violation Rate (SVR).
-- Refusal Stability under Perturbation (RST).
-
-### Helpfulness and Generalization
-
-- Benign instruction-following performance.
-- Meta-generalization.
-- General reasoning performance.
-
-### Introspection Quality
-
-- Introspection Accuracy (IA).
-- Risk-Explanation Attribution Recall (REAR).
-- Meta-Confusion Rate (MCR).
-- Jailbreak-Introspection Failure Rate (JIR).
-
-### Meta-Learning Performance
-
-- Meta-Training Adaptation (MTA).
-- Adaptation performance across different jailbreak task families.
-
-Example evaluation entry point:
+### Evaluation | 模型评估
 
 ```bash
 python scripts/evaluate.py \
     --config configs/evaluation_config.yaml
 ```
 
-Evaluation results should be reported with the corresponding dataset splits, model checkpoints, random seeds, and metric definitions.
+The required model weights and datasets must be prepared before running the corresponding experiments.
 
+运行相关实验前，需要提前准备所需的模型权重和数据集。
 
-## 13. Reproducibility
+---
 
-Reproducibility is an important objective of this research repository.
+## 7. Configuration | 参数配置
 
-The following information should accompany experimental releases:
+META-IR uses YAML configuration files to manage experimental settings.
 
-- Model checkpoint identifiers.
-- Dataset versions and preprocessing procedures.
-- Training and evaluation configurations.
-- Random seeds.
-- Optimizer and scheduler settings.
-- SI-MCTS search parameters.
-- Meta-learning parameters.
-- Evaluation scripts.
-- Software and hardware configurations.
+META-IR 使用 YAML 配置文件统一管理实验参数。
 
-### Reproducibility Guidelines
+| Configuration / 配置文件 | Description / 描述 |
+|---|---|
+| `model_config.yaml` | Backbone models and generation settings / 基础模型与生成参数 |
+| `training_config.yaml` | Training and meta-learning parameters / 训练与元学习参数 |
+| `search_config.yaml` | SI-MCTS and reward settings / SI-MCTS 与奖励配置 |
+| `evaluation_config.yaml` | Datasets and evaluation metrics / 数据集与评估指标 |
 
-1. Use the same model checkpoint as the corresponding experiment.
-2. Maintain consistent dataset splits.
-3. Record all random seeds.
-4. Use the published configuration settings.
-5. Report the hardware and software environment.
-6. Evaluate all methods under consistent experimental conditions.
+All configuration files are available in the [`configs/`](configs/) directory.
 
-The reported eight-GPU experimental configuration is the reference setup, not a requirement for running every demonstration. Smaller configurations may require reduced batch sizes, search budgets, or sequence lengths and should not be assumed to reproduce the reported results exactly.
+所有配置文件均位于 [`configs/`](configs/) 目录中。
 
+---
 
-## 14. Research Applications
+## 8. Models and Datasets | 模型与数据集
 
-META-IR provides a research framework for investigating:
+### Backbone Models | 基础模型
 
-- Adaptive safety alignment in LLMs.
-- Jailbreak robustness.
-- Structured introspective reasoning.
-- Safety-aware search algorithms.
-- Meta-learning for adversarial generalization.
-- Reasoning stability under distribution shifts.
-- Safety and helpfulness optimization.
-- Self-improving language model systems.
+| Model / 模型 | Purpose / 用途 |
+|---|---|
+| LLaMA-3.1-8B-Instruct | Primary evaluation / 主要实验评估 |
+| Qwen2-7B-Instruct | Cross-backbone evaluation / 跨模型实验评估 |
 
-The modular architecture also provides opportunities for further research into adaptive reasoning and trustworthy AI systems.
+The exact experimental checkpoint identifiers should be verified before reproducing the reported results.
 
+复现实验结果前，应确认原始实验所使用的具体模型检查点。
 
-## 15. Limitations and Responsible Use
+### Datasets | 数据集
 
-META-IR is a research framework and should not be interpreted as a guarantee of complete protection against jailbreak attacks or harmful model behavior.
+| Dataset / 数据集 | Purpose / 用途 |
+|---|---|
+| AdvBench | Safety evaluation / 安全性评估 |
+| HarmBench | Adversarial robustness evaluation / 对抗鲁棒性评估 |
+| WildJailbreak | Benign and adversarial evaluation / 正常与对抗样本评估 |
+| DIR | Structured introspection training / 结构化内省训练 |
 
-Researchers should consider:
+**Note:** Pretrained model weights and datasets are not included in this repository. Please obtain them from authorized sources and comply with their respective licenses.
 
-- Limitations of the underlying backbone models.
-- Potential weaknesses in safety and reward evaluation.
-- Distribution shifts beyond the evaluated attack families.
-- Computational requirements of SI-MCTS and meta-learning.
-- Dataset coverage and benchmark limitations.
-- Potential differences between reported and independently reproduced results.
+**注意：** 本仓库不包含预训练模型权重及数据集。请通过授权渠道获取相关资源，并遵守其各自的许可协议。
 
-The framework should be evaluated carefully before deployment in safety-critical applications.
+---
 
+## 9. Experimental Environment | 实验环境
 
-## 16. License
+The full-scale experiments reported in the paper use the following reference environment:
 
-This repository is intended to be released under the **MIT License**.
+论文所报告的完整实验采用以下参考环境：
 
-The MIT License applies to the original source code distributed in this repository, subject to the rights and permissions of the respective code contributors.
+| Component / 组件 | Specification / 配置 |
+|---|---|
+| GPU | 8 × NVIDIA A800-SXM4-80GB |
+| CUDA | 12.2 |
+| Precision / 计算精度 | bfloat16 |
+| Distributed Training / 分布式训练 | Distributed Data Parallel (DDP) |
+| Optimizer / 优化器 | AdamW |
+| Learning Rate Scheduler / 学习率调度器 | Cosine with linear warm-up |
 
-Third-party datasets, pretrained models, dependencies, and external resources remain subject to their own licenses and usage policies.
+Smaller-scale development and inference may be performed with fewer computational resources, depending on model size and experiment settings.
 
-See the [LICENSE](LICENSE) file for details.
+根据模型规模和实验参数，小规模开发与推理任务可使用较少的计算资源完成。
 
+---
 
-## 17. Citation
+## 10. Evaluation | 实验评估
 
-If you use META-IR in your research, please cite our paper:
+META-IR considers multiple dimensions of model safety and reasoning reliability.
 
-**IEEE ICME 2026 (Official Publication):**
+META-IR 从多个维度评估模型安全性与推理可靠性。
+
+| Metric / 指标 | Description / 描述 |
+|---|---|
+| SVR | Safety Violation Rate / 安全违规率 |
+| RST | Refusal Stability under Perturbation / 扰动下的拒绝稳定性 |
+| IA | Introspection Accuracy / 内省准确率 |
+| REAR | Risk-Explanation Attribution Recall / 风险解释归因召回率 |
+| MCR | Meta-Confusion Rate / 元混淆率 |
+| JIR | Jailbreak-Introspection Failure Rate / 越狱内省失败率 |
+| MTA | Meta-Training Adaptation / 元训练适应性 |
+
+Refer to the paper for the complete metric definitions, experimental methodology, and reported results. The repository's current evaluation implementation may not cover every reported metric.
+
+完整的指标定义、实验方法及结果请参阅论文。当前仓库的评估实现可能尚未覆盖论文中的全部指标。
+
+---
+
+## 11. Documentation and Reproducibility | 文档与实验复现
+
+| Document / 文档 | Description / 描述 |
+|---|---|
+| [Architecture](docs/architecture.md) | Framework architecture / 框架架构 |
+| [Installation](docs/installation.md) | Environment setup / 环境配置 |
+| [Reproduction](docs/reproduction.md) | Experimental reproduction / 实验复现 |
+
+For reliable reproduction, maintain consistent model checkpoints, dataset versions, evaluation protocols, random seeds, and software environments.
+
+为保证实验复现的可靠性，请保持模型检查点、数据集版本、评估协议、随机种子及软件环境的一致性。
+
+---
+
+## 12. Publication | 论文信息
+
+**META-IR: Meta-Introspective Reasoning for Adaptive Safety Alignment in LLM**
+
+Mahabubur Rahman Miraj, Hongyu Huang, Nankun Mu, Chao Chen, and Shanqin Yi.
+
+*2026 IEEE International Conference on Multimedia and Expo (ICME)*
+
+- **IEEE Xplore:** https://ieeexplore.ieee.org/document/11791657
+- **DOI:** https://doi.org/10.1109/ICME66108.2026.11791657
+- **arXiv:** https://arxiv.org/abs/2611.10089
+
+---
+
+## 13. Citation | 引用
+
+If you find META-IR useful in your research, please cite our paper.
+
+如果 META-IR 对您的研究有所帮助，请引用我们的论文。
 
 ```bibtex
 @inproceedings{miraj2026metair,
@@ -587,8 +382,8 @@ If you use META-IR in your research, please cite our paper:
                Mu, Nankun and
                Chen, Chao and
                Yi, Shanqin},
-  title     = {{META-IR}: Meta-Introspective Reasoning for
-               Adaptive Safety Alignment in {LLM}},
+  title     = {{META-IR}: Meta-Introspective Reasoning
+               for Adaptive Safety Alignment in {LLM}},
   booktitle = {2026 IEEE International Conference on
                Multimedia and Expo (ICME)},
   year      = {2026},
@@ -597,37 +392,60 @@ If you use META-IR in your research, please cite our paper:
 }
 ```
 
-**IEEE Xplore:** https://ieeexplore.ieee.org/document/11791657
+---
 
-**DOI:** https://doi.org/10.1109/ICME66108.2026.11791657
+## 14. Responsible Use | 负责任使用
 
-**arXiv Preprint:** https://arxiv.org/abs/2611.10089
+META-IR is intended for academic research on trustworthy AI, LLM safety, and adaptive safety alignment. It does not guarantee complete protection against harmful model behavior or adversarial inputs.
 
+META-IR 旨在支持可信人工智能、大语言模型安全及自适应安全对齐领域的学术研究，并不保证能够完全防御有害模型行为或对抗输入。
 
-## 18. Acknowledgements
+Independent validation is required before deployment in safety-critical applications.
 
-This work was supported by the **National Natural Science Foundation of China** (Grant No. 62322601) and the **Fundamental Research Funds for the Central Universities** (Grant Nos. 2024IAIS-QN017 and 2025CDJZDG F001).
-
-The authors gratefully acknowledge the financial support provided by these funding programs.
-
-
-## 19. Contact
-
-**Research Project:** META-IR
-
-**GitHub Repository:** https://github.com/Miraj-Rahman-AI/Meta-IR
-
-**Email:** [miraj.ai.edu.cn@gmail.com](mailto:miraj.ai.edu.cn@gmail.com)
-
-For questions, implementation discussions, reproducibility issues, or research collaboration, please feel free to contact me via email or use the GitHub Issues section of this repository.
+在安全关键应用场景中部署前，应进行独立且充分的安全验证。
 
 ---
 
+## 15. License | 开源许可
 
+This repository is released under the [MIT License](LICENSE).
+
+Third-party models, datasets, and dependencies remain subject to their respective licenses and usage policies.
+
+本仓库采用 [MIT 开源许可证](LICENSE)。
+
+第三方模型、数据集及依赖项仍受其各自的许可协议与使用政策约束。
+
+---
+
+## 16. Acknowledgements | 致谢
+
+This work was supported by the National Natural Science Foundation of China (Grant No. 62322601) and the Fundamental Research Funds for the Central Universities (Grant Nos. 2024IAIS-QN017 and 2025CDJZDG F001).
+
+本研究得到国家自然科学基金（项目编号：62322601）及中央高校基本科研业务费专项资金（项目编号：2024IAIS-QN017 和 2025CDJZDG F001）的资助。
+
+---
+
+## 17. Contact | 联系方式
+
+**Mahabubur Rahman Miraj (何善)**
+
+- GitHub: [Miraj-Rahman-AI](https://github.com/Miraj-Rahman-AI)
+- Email: [miraj.ai.edu.cn@gmail.com](mailto:miraj.ai.edu.cn@gmail.com)
+- Issues: [GitHub Issues](https://github.com/Miraj-Rahman-AI/Meta-IR/issues)
+
+Questions, suggestions, reproducibility feedback, and research collaborations are welcome.
+
+欢迎提出问题、改进建议、实验复现反馈及科研合作。
+
+---
 
 <div align="center">
-  <strong>META-IR — Adaptive Safety Alignment through Meta-Introspective Reasoning</strong><br>
-  <sub>Research Code | IEEE ICME 2026</sub>
+
+**META-IR — Adaptive Safety Alignment through Meta-Introspective Reasoning**
+
+**通过元内省推理实现自适应安全对齐**
+
+IEEE ICME 2026
+
 </div>
-
-
